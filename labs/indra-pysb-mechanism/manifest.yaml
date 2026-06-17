@@ -1,0 +1,79 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+id: indra-pysb-mechanism
+title: "MAPK cascade mechanism (INDRA -> PySB -> ODE)"
+description: >
+  A canonical three-tier MAPK phosphorylation cascade (RAF -> MEK -> ERK -> RSK)
+  encoded as hard-coded INDRA Statements, assembled into an executable rule-based
+  PySB model, expanded to a reaction network by BioNetGen, simulated as ODEs, and
+  exported to SBML. This packages a literature-style causal mechanism into a
+  runnable, shareable model -- automated model assembly.
+model_class: mechanistic
+source:
+  citation: >
+    Gyori, B. M., Bachman, J. A., et al. (2017). From word models to executable
+    models of signaling networks using automated assembly. Molecular Systems
+    Biology, 13(11), 954. (INDRA). Lopez, C. F., et al. (2013). Programming
+    biological models in Python using PySB. Molecular Systems Biology, 9, 646.
+  doi: "10.15252/msb.20177651"
+  url: "https://indra.readthedocs.io/"
+  license: "INDRA (BSD-2), PySB (BSD-2), BioNetGen (academic). Adapter & code: GPL-3.0-or-later."
+provenance: >
+  The mechanism is hard-coded as three INDRA Phosphorylation statements (no live
+  literature reading, for deterministic CI): RAF phosphorylates MEK; phospho-MEK
+  phosphorylates ERK; phospho-ERK phosphorylates RSK. INDRA's PysbAssembler
+  (policy 'one_step') builds the PySB model; BioNetGen (bundled with the
+  bionetgen wheel, run via a system perl) generates the 7-species / 3-reaction
+  network; SciPy integrates the ODEs. Default kinetics are INDRA's generic
+  defaults (kf=1e-6, initial amounts 10000). The assembled model is exported to
+  SBML (model/assembled_model.sbml). Golden is the recomputed canonical run.
+inputs:
+  - name: t_end
+    type: float
+    default: 2000.0
+    description: Simulation end time (seconds).
+  - name: n_points
+    type: int
+    default: 400
+    description: Number of output time points.
+  - name: kf
+    type: float
+    default: 1.0e-6
+    description: Forward phosphorylation rate constant applied to every cascade step.
+  - name: init_amount
+    type: float
+    default: 10000.0
+    description: Initial molecule count for each kinase (RAF, MEK, ERK, RSK).
+outputs:
+  - name: t
+    type: array
+    description: Time points (seconds).
+  - name: MEK_p
+    type: array
+    description: Phosphorylated MEK over time.
+  - name: ERK_p
+    type: array
+    description: Phosphorylated ERK over time.
+  - name: RSK_p
+    type: array
+    description: Phosphorylated RSK over time (cascade output).
+  - name: sbml_file
+    type: path
+    description: Path (relative to the lab) of the exported assembled SBML model.
+  - name: n_species
+    type: int
+    description: Number of species in the generated reaction network.
+  - name: n_reactions
+    type: int
+    description: Number of reactions in the generated reaction network.
+validation:
+  golden: golden/golden.json
+  metric: relative_l2
+  tolerance: 1.0e-3
+  notes: >
+    relative_l2 between the concatenated phospho-observable time-courses
+    (MEK-p, ERK-p, RSK-p) and the committed golden canonical run. The pipeline is
+    a deterministic ODE solve, so re-runs reproduce the golden to solver precision.
+environment:
+  conda_lock: environment/conda-lock.yml
+  dockerfile: environment/Dockerfile
+entrypoint: "adapter:IndraPysbLab"

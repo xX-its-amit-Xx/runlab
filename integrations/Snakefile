@@ -1,0 +1,36 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# A thin Snakemake wrapper around RunLab so a lab drops into pipeline tooling.
+#
+# Usage (from the repo root):
+#   snakemake -s integrations/Snakefile --cores 4
+#   snakemake -s integrations/Snakefile --cores 4 results/repressilator-ode/outputs.json
+#
+# Each lab is run (outputs written under results/<lab>/) and validated against
+# its committed golden reference; a <lab>.validated sentinel marks success.
+
+LABS = [
+    "repressilator-ode",
+    "repressilator-stochastic",
+    "solubility-onnx",
+    "indra-pysb-mechanism",
+]
+
+
+rule all:
+    input:
+        expand("results/{lab}/outputs.json", lab=LABS),
+        expand("results/{lab}.validated", lab=LABS),
+
+
+rule run_lab:
+    output:
+        "results/{lab}/outputs.json",
+    shell:
+        "runlab run {wildcards.lab} --out results"
+
+
+rule validate_lab:
+    output:
+        touch("results/{lab}.validated"),
+    shell:
+        "runlab validate {wildcards.lab}"

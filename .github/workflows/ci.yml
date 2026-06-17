@@ -1,0 +1,58 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: lint • validate --all • pytest
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: System deps (perl for BioNetGen, OpenMP for roadrunner/onnxruntime)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends perl libgomp1
+          perl --version | head -n 2
+
+      - name: Install RunLab + all lab dependencies (pinned)
+        run: |
+          python -m pip install --upgrade pip
+          pip install -c requirements-lock.txt -e ".[all,dev]"
+
+      - name: Lint (ruff + black)
+        run: |
+          ruff check runlab labs scripts tests app.py
+          black --check runlab labs scripts tests app.py
+
+      - name: List labs
+        run: runlab list
+
+      - name: Validate every lab against its golden reference
+        run: runlab validate --all
+
+      - name: Run test suite
+        run: pytest -q
+
+      - name: Upload run artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cookbook-outputs
+          path: cookbook/outputs/
+          if-no-files-found: ignore

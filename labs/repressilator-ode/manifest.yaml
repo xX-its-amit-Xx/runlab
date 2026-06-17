@@ -1,0 +1,76 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+id: repressilator-ode
+title: "Repressilator (Elowitz & Leibler 2000) - deterministic ODE"
+description: >
+  The synthetic three-gene oscillator (repressilator): lacI represses tetR,
+  tetR represses cI, and cI represses lacI, producing sustained oscillations in
+  protein levels. The model is fetched from EBI BioModels as SBML and simulated
+  deterministically (libRoadRunner; SciPy solve_ivp fallback). Outputs are the
+  protein and mRNA time-courses.
+model_class: ode
+source:
+  citation: >
+    Elowitz, M. B., & Leibler, S. (2000). A synthetic oscillatory network of
+    transcriptional regulators. Nature, 403(6767), 335-338.
+  doi: "10.1038/35002125"
+  url: "https://www.ebi.ac.uk/biomodels/BIOMD0000000012"
+  license: "SBML model: CC0 (EBI BioModels). Adapter & code: GPL-3.0-or-later."
+provenance: >
+  SBML resolved and downloaded at build time from the EBI BioModels REST search
+  API (query 'repressilator'); accession BIOMD0000000012 ("Elowitz2000 -
+  Repressilator") was verified against the Elowitz & Leibler publication before
+  download (see build_model.py and model/source.json). Simulated with
+  libRoadRunner directly from the committed SBML. The SciPy fallback integrates
+  the standard repressilator ODEs with base parameters (ps_a, ps_0, eff, n, KM,
+  tau_mRNA, tau_prot) read from the same SBML. Golden period/amplitude are the
+  recomputed canonical-run features.
+inputs:
+  - name: t_end
+    type: float
+    default: 1000.0
+    description: Simulation end time (minutes).
+  - name: n_points
+    type: int
+    default: 2000
+    description: Number of output time points.
+  - name: transient_frac
+    type: float
+    default: 0.3
+    description: Fraction of the trace discarded as transient before feature extraction.
+outputs:
+  - name: t
+    type: array
+    description: Time points (minutes).
+  - name: PX
+    type: array
+    description: Protein X (LacI) copy number.
+  - name: PY
+    type: array
+    description: Protein Y (TetR) copy number.
+  - name: PZ
+    type: array
+    description: Protein Z (CI) copy number.
+  - name: X
+    type: array
+    description: mRNA X.
+  - name: Y
+    type: array
+    description: mRNA Y.
+  - name: Z
+    type: array
+    description: mRNA Z.
+  - name: features
+    type: dict
+    description: Oscillation period (min) and peak-to-peak amplitude of PX.
+validation:
+  golden: golden/golden.json
+  metric: feature_match
+  tolerance: 0.10
+  notes: >
+    feature_match on PX oscillation period and amplitude vs the committed golden
+    (recomputed canonical run). Tolerance 0.10 also covers libRoadRunner vs SciPy
+    solver differences.
+environment:
+  conda_lock: environment/conda-lock.yml
+  dockerfile: environment/Dockerfile
+entrypoint: "adapter:RepressilatorODELab"

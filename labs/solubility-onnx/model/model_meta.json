@@ -1,0 +1,15 @@
+{
+  "radius": 2,
+  "n_bits": 2048,
+  "n_estimators": 300,
+  "max_depth": 18,
+  "seed": 42,
+  "test_fraction": 0.1,
+  "n_train": 1015,
+  "n_test": 113,
+  "test_rmse": 1.1463963690232817,
+  "test_r2": 0.7485736219849577,
+  "onnx_vs_sklearn_max_abs_diff": 1.6153347512926075e-06,
+  "target_opset": 17,
+  "dataset": "ESOL / Delaney (MoleculeNet, delaney-processed.csv)"
+}

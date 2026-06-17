@@ -1,0 +1,34 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copy this file to <your-lab>/manifest.yaml and fill it in. The schema is
+# enforced by runlab/manifest.py (pydantic, strict: unknown keys are rejected).
+id: my-lab                      # slug [a-zA-Z0-9_-]
+title: "Human-readable title"
+description: >
+  One paragraph: what the model is and what this lab reproduces.
+model_class: ode                # ode | stochastic | ml | mechanistic
+source:
+  citation: "Author, A. (YEAR). Title. Journal, vol(issue), pages."
+  doi: "10.xxxx/xxxxx"
+  url: "https://..."
+  license: "Model license; code GPL-3.0-or-later."
+provenance: >
+  Where the model and parameters came from, how artifacts were produced, and any
+  substitutions or scaling. Be specific enough to reproduce.
+inputs:
+  - name: t_end                 # type in {float,int,str,bool,list[float],list[int],list[str],array,dict,path}
+    type: float
+    default: 100.0
+    description: Simulation end time.
+outputs:
+  - name: y
+    type: array
+    description: The primary output.
+validation:
+  golden: golden/golden.json    # path relative to the lab dir
+  metric: relative_l2           # rmse | relative_l2 | feature_match | prediction_parity
+  tolerance: 1.0e-3
+  notes: What is compared and why this tolerance.
+environment:
+  conda_lock: environment/conda-lock.yml
+  dockerfile: environment/Dockerfile
+entrypoint: "adapter:MyLab"      # module:Callable -> a runlab.core.Lab subclass

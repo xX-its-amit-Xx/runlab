@@ -1,0 +1,40 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 RunLab contributors
+#
+# Copy to <your-lab>/adapter.py and implement the three pieces marked TODO.
+"""Adapter skeleton for a new RunLab lab."""
+
+from __future__ import annotations
+
+from typing import Any
+
+import numpy as np
+
+from runlab.core import Lab
+
+
+class MyLab(Lab):
+    """Implement load(), run(), and (optionally) validation_payload()/figure()."""
+
+    def load(self) -> None:
+        # TODO: acquire/parse the model and any committed artifacts under
+        # self.lab_dir (e.g. self.lab_dir / "model" / "model.onnx"). Import heavy
+        # dependencies HERE (not at module top) so discovery stays cheap.
+        ...
+
+    def run(self, inputs: dict[str, Any]) -> dict[str, Any]:
+        # TODO: run the model. `inputs` is already merged with manifest defaults
+        # and type-coerced. Return named outputs as numpy arrays / scalars.
+        t_end = float(inputs["t_end"])
+        t = np.linspace(0.0, t_end, 100)
+        y = np.exp(-t / t_end)
+        return {"t": t, "y": y}
+
+    def validation_payload(self, outputs: dict[str, Any]) -> Any:
+        # What to compare against golden/golden.json:
+        #   * array metrics (rmse/relative_l2/prediction_parity) -> return an array
+        #   * feature_match -> return a dict of named scalar features
+        return outputs["y"]
+
+    # Optional: override figure(self, inputs, outputs) -> matplotlib Figure
+    # for a publication-style plot (the default plots all 1-D arrays).

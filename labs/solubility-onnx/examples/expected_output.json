@@ -1,0 +1,44 @@
+{
+  "lab_id": "solubility-onnx",
+  "inputs": {
+    "smiles": [
+      "CCO",
+      "OCC1OC(O)C(O)C(O)C1O",
+      "CC(=O)Oc1ccccc1C(=O)O",
+      "CN1C=NC2=C1C(=O)N(C(=O)N2C)C",
+      "CC(C)Cc1ccc(cc1)C(C)C(=O)O",
+      "c1ccccc1",
+      "Clc1ccccc1",
+      "CCCCCCCCO",
+      "CC(=O)Nc1ccc(O)cc1",
+      "c1ccc2ccccc2c1"
+    ]
+  },
+  "outputs": {
+    "smiles": [
+      "CCO",
+      "OCC1OC(O)C(O)C(O)C1O",
+      "CC(=O)Oc1ccccc1C(=O)O",
+      "CN1C=NC2=C1C(=O)N(C(=O)N2C)C",
+      "CC(C)Cc1ccc(cc1)C(C)C(=O)O",
+      "c1ccccc1",
+      "Clc1ccccc1",
+      "CCCCCCCCO",
+      "CC(=O)Nc1ccc(O)cc1",
+      "c1ccc2ccccc2c1"
+    ],
+    "logS": [
+      0.3403533697128296,
+      0.2867189645767212,
+      -2.5175042152404785,
+      -1.677893877029419,
+      -2.675375461578369,
+      -1.5204147100448608,
+      -3.21891450881958,
+      -4.532381057739258,
+      -1.8858007192611694,
+      -2.8613994121551514
+    ],
+    "n_dropped": 0
+  }
+}

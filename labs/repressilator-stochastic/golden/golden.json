@@ -1,0 +1,7 @@
+{
+  "metric": "feature_match",
+  "features": {
+    "mean_period": 164.06072739406073,
+    "cv_period": 0.16884029569153994
+  }
+}

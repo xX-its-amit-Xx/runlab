@@ -1,0 +1,9 @@
+{
+  "lab_id": "indra-pysb-mechanism",
+  "status": "PASS",
+  "passed": true,
+  "metric": "relative_l2",
+  "value": 0.0,
+  "tolerance": 0.001,
+  "detail": "relative_l2=0 (tol=0.001)"
+}

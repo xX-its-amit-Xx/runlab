@@ -1,0 +1,22 @@
+# Pinned conda environment for the RunLab 'solubility-onnx' lab.
+# Hand-authored + version-pinned (python 3.12). For a true multi-platform
+# locked file, run: conda-lock -f this-file. Create with:
+#   conda env create -f labs/solubility-onnx/environment/conda-lock.yml
+name: runlab-solubility-onnx
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pip
+  - pip:
+      - onnxruntime==1.27.0
+      - rdkit==2026.3.3
+      - numpy==2.4.6
+      - pandas==3.0.3
+      - matplotlib==3.11.0
+      - pydantic==2.13.4
+      - typer==0.26.7
+      - rich==15.0.0
+      - pyyaml==6.0.3
+      - requests==2.34.2
+      - --editable .[solubility-onnx]  # installs runlab from the repo root

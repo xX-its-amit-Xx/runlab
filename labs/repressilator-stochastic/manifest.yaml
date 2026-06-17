@@ -1,0 +1,86 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+id: repressilator-stochastic
+title: "Repressilator (Elowitz & Leibler 2000) - Gillespie SSA ensemble"
+description: >
+  The SAME three-gene repressilator network as repressilator-ode, re-implemented
+  as a GillesPy2 model and simulated with the exact stochastic simulation
+  algorithm (Gillespie SSA) over an ensemble of trajectories with a fixed seed.
+  Where the ODE lab gives one smooth curve, here we get a distribution of noisy
+  trajectories: intrinsic molecular noise broadens the period and varies the
+  amplitude cell-to-cell.
+model_class: stochastic
+source:
+  citation: >
+    Elowitz, M. B., & Leibler, S. (2000). A synthetic oscillatory network of
+    transcriptional regulators. Nature, 403(6767), 335-338. Gillespie, D. T.
+    (1977). Exact stochastic simulation of coupled chemical reactions. J. Phys.
+    Chem. 81(25), 2340-2361.
+  doi: "10.1038/35002125"
+  url: "https://www.ebi.ac.uk/biomodels/BIOMD0000000012"
+  license: "Model topology from BIOMD0000000012 (CC0). Adapter & code: GPL-3.0-or-later."
+provenance: >
+  Same reactions and kinetic parameters as the deterministic lab (derived from
+  BIOMD0000000012: ps_a, ps_0, eff, n, KM, tau_mRNA, tau_prot), re-expressed as
+  discrete reactions in GillesPy2 with Hill-repression custom propensities.
+  Copy numbers are reduced by a system-size factor scale=4 (production rates and
+  KM divided by scale) so the SSA is tractable in pure Python and intrinsic noise
+  is visible; this leaves the deterministic dynamics invariant in the continuum
+  limit. Simulated with the NumPy SSA solver, 50 trajectories, fixed seed 42.
+  Golden mean-period and period-CV are the recomputed canonical-ensemble values.
+inputs:
+  - name: scale
+    type: float
+    default: 4.0
+    description: System-size reduction factor (Omega) for SSA tractability.
+  - name: t_end
+    type: float
+    default: 1000.0
+    description: Simulation end time (minutes).
+  - name: n_points
+    type: int
+    default: 1000
+    description: Number of output time points.
+  - name: n_trajectories
+    type: int
+    default: 50
+    description: Number of independent SSA trajectories in the ensemble.
+  - name: seed
+    type: int
+    default: 42
+    description: RNG seed for reproducibility.
+  - name: transient_frac
+    type: float
+    default: 0.3
+    description: Fraction of each trace discarded as transient before feature extraction.
+outputs:
+  - name: t
+    type: array
+    description: Time points (minutes).
+  - name: PX_mean
+    type: array
+    description: Ensemble-mean PX (LacI) copy number.
+  - name: PX_std
+    type: array
+    description: Ensemble standard deviation of PX.
+  - name: PY_mean
+    type: array
+    description: Ensemble-mean PY (TetR).
+  - name: PZ_mean
+    type: array
+    description: Ensemble-mean PZ (CI).
+  - name: features
+    type: dict
+    description: Ensemble mean oscillation period and its coefficient of variation.
+validation:
+  golden: golden/golden.json
+  metric: feature_match
+  tolerance: 0.10
+  notes: >
+    feature_match on the ensemble mean period and the coefficient of variation
+    (CV) of the period across the 50 SSA trajectories, vs the committed golden.
+    With a fixed seed the ensemble is reproducible; tolerance 0.10 absorbs minor
+    RNG/platform/solver-version differences.
+environment:
+  conda_lock: environment/conda-lock.yml
+  dockerfile: environment/Dockerfile
+entrypoint: "adapter:RepressilatorStochasticLab"

@@ -1,0 +1,9 @@
+{
+  "lab_id": "repressilator-stochastic",
+  "status": "PASS",
+  "passed": true,
+  "metric": "feature_match",
+  "value": 0.0,
+  "tolerance": 0.1,
+  "detail": "max_rel=0.0000 (tol=0.1); cv_period: got=0.16884 ref=0.16884 rel=0.0000 [ok]; mean_period: got=164.061 ref=164.061 rel=0.0000 [ok]"
+}

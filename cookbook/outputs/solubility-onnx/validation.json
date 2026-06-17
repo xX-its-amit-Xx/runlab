@@ -1,0 +1,9 @@
+{
+  "lab_id": "solubility-onnx",
+  "status": "PASS",
+  "passed": true,
+  "metric": "prediction_parity",
+  "value": 1.6153347512926075e-06,
+  "tolerance": 0.0001,
+  "detail": "max|a-b|=1.61533e-06 (tol=0.0001)"
+}

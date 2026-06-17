@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Normalize text to LF in the repo (so Linux CI and Windows agree), and mark
+# binary artifacts so git never applies end-of-line conversion to them.
+* text=auto eol=lf
+
+*.png binary
+*.onnx binary
+*.xml text eol=lf
+*.ipynb text eol=lf
+*.csv text eol=lf

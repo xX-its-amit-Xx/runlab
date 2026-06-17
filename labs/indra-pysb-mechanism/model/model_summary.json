@@ -1,0 +1,71 @@
+{
+  "statements": [
+    "Phosphorylation(RAF(), MEK())",
+    "Phosphorylation(MEK(mods: (phosphorylation)), ERK())",
+    "Phosphorylation(ERK(mods: (phosphorylation)), RSK())"
+  ],
+  "monomers": {
+    "RAF": {
+      "sites": [],
+      "states": {}
+    },
+    "MEK": {
+      "sites": [
+        "phospho"
+      ],
+      "states": {
+        "phospho": [
+          "u",
+          "p"
+        ]
+      }
+    },
+    "ERK": {
+      "sites": [
+        "phospho"
+      ],
+      "states": {
+        "phospho": [
+          "u",
+          "p"
+        ]
+      }
+    },
+    "RSK": {
+      "sites": [
+        "phospho"
+      ],
+      "states": {
+        "phospho": [
+          "u",
+          "p"
+        ]
+      }
+    }
+  },
+  "parameters": {
+    "kf_rm_phosphorylation_1": 1e-06,
+    "kf_me_phosphorylation_1": 1e-06,
+    "kf_er_phosphorylation_1": 1e-06,
+    "RAF_0": 10000.0,
+    "MEK_0": 10000.0,
+    "ERK_0": 10000.0,
+    "RSK_0": 10000.0
+  },
+  "species": [
+    "RAF()",
+    "MEK(phospho='u')",
+    "ERK(phospho='u')",
+    "RSK(phospho='u')",
+    "MEK(phospho='p')",
+    "ERK(phospho='p')",
+    "RSK(phospho='p')"
+  ],
+  "rules": [
+    "RAF_phosphorylation_MEK_phospho",
+    "MEK_phospho_phosphorylation_ERK_phospho",
+    "ERK_phospho_phosphorylation_RSK_phospho"
+  ],
+  "n_species": 7,
+  "n_reactions": 3
+}

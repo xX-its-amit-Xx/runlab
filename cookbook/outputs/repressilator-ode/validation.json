@@ -1,0 +1,9 @@
+{
+  "lab_id": "repressilator-ode",
+  "status": "PASS",
+  "passed": true,
+  "metric": "feature_match",
+  "value": 0.0,
+  "tolerance": 0.1,
+  "detail": "max_rel=0.0000 (tol=0.1); amplitude: got=2318.6 ref=2318.6 rel=0.0000 [ok]; period: got=125.188 ref=125.188 rel=0.0000 [ok]"
+}

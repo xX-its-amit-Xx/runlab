@@ -1,0 +1,56 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+id: solubility-onnx
+title: "Aqueous solubility (ESOL) — RandomForest exported to ONNX"
+description: >
+  Predict aqueous solubility (logS, mol/L) of small molecules from their SMILES.
+  A scikit-learn RandomForest is trained on the public ESOL/Delaney dataset using
+  RDKit Morgan/ECFP fingerprints, then exported to ONNX. The runtime adapter
+  depends only on onnxruntime + rdkit + numpy, demonstrating portable, framework-
+  independent ML inference.
+model_class: ml
+source:
+  citation: >
+    Delaney, J. S. (2004). ESOL: Estimating Aqueous Solubility Directly from
+    Molecular Structure. Journal of Chemical Information and Computer Sciences,
+    44(3), 1000-1005.
+  doi: "10.1021/ci034243x"
+  url: "https://moleculenet.org/datasets-1"
+  license: "Dataset: MoleculeNet/DeepChem (MIT). Model & code: GPL-3.0-or-later."
+provenance: >
+  Dataset delaney-processed.csv (1128 compounds) fetched at build time from the
+  MoleculeNet/DeepChem S3 mirror and committed under data/ for offline
+  reproducibility. Features: RDKit Morgan fingerprints (radius=2, 2048 bits).
+  Model: scikit-learn RandomForestRegressor (n_estimators=300, max_depth=18,
+  random_state=42) on a fixed 90/10 split. Exported to ONNX via skl2onnx
+  (opset 17). Build-time held-out metrics: RMSE=1.146, R2=0.749. The committed
+  golden file holds the original sklearn predictions on the held-out set; the
+  ONNX adapter reproduces them to max|diff|=1.6e-6. See build_model.py.
+inputs:
+  - name: smiles
+    type: list[str]
+    default: null
+    description: >
+      SMILES to predict logS for. If omitted, the committed held-out set is used
+      (this is what validation runs on).
+outputs:
+  - name: smiles
+    type: list[str]
+    description: The SMILES that parsed and were scored.
+  - name: logS
+    type: array
+    description: Predicted aqueous log solubility (log10 mol/L).
+  - name: measured
+    type: array
+    description: Measured logS (only present when running on the held-out set).
+validation:
+  golden: golden/golden.json
+  metric: prediction_parity
+  tolerance: 1.0e-4
+  notes: >
+    Max absolute difference between the ONNX adapter's predictions and the
+    original scikit-learn predictions on the 113-molecule held-out set. Observed
+    at build time: 1.6e-6, well within tolerance.
+environment:
+  conda_lock: environment/conda-lock.yml
+  dockerfile: environment/Dockerfile
+entrypoint: "adapter:SolubilityONNXLab"

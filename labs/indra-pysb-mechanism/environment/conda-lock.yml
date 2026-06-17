@@ -1,0 +1,27 @@
+# Pinned conda environment for the RunLab 'indra-pysb-mechanism' lab.
+# Hand-authored + version-pinned (python 3.12). For a true multi-platform
+# locked file, run: conda-lock -f this-file. Create with:
+#   conda env create -f labs/indra-pysb-mechanism/environment/conda-lock.yml
+name: runlab-indra-pysb-mechanism
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pip
+  - perl
+  - pip:
+      - pysb==1.17.0
+      - bionetgen==0.8.6
+      - indra==1.24.0
+      - sympy==1.11.1
+      - scipy==1.17.1
+      - setuptools>=68
+      - numpy==2.4.6
+      - pandas==3.0.3
+      - matplotlib==3.11.0
+      - pydantic==2.13.4
+      - typer==0.26.7
+      - rich==15.0.0
+      - pyyaml==6.0.3
+      - requests==2.34.2
+      - --editable .[indra-pysb]  # installs runlab from the repo root
